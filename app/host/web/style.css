@@ -1,0 +1,86 @@
+/* Adapted from Umbriel-Settings (MIT). */
+/* Look of Noctalia's declarative UI; colors come from the theme variables (--primary, --surface, ...). */
+@font-face { font-family: "Tabler Icons"; src: url("fonts/tabler-icons.ttf"); }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; }
+body {
+  background: var(--surface); color: var(--on_surface); font-family: var(--font); font-size: 13px;
+  -webkit-font-smoothing: antialiased; user-select: none;
+}
+/* In a wide window (tiled, maximized) the page stays a calculator in the middle. */
+#root { height: 100%; max-width: 520px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; overflow-y: auto; }
+#root > * { flex: 1 0 auto; }
+#root.measuring { height: auto; overflow: visible; }
+
+.column, .row, .scroll { display: flex; min-width: 0; }
+.column, .scroll { flex-direction: column; }
+.column > *, .inner > * { flex-shrink: 0; }
+.row > .grows { flex-basis: 0; min-width: 0; }
+.scroll { overflow-y: auto; overflow-x: hidden; scrollbar-gutter: stable; }
+.scroll > .inner { display: flex; flex-direction: column; min-height: min-content; }
+.clickable { cursor: pointer; }
+.clickable:hover { filter: brightness(1.12); }
+.clickable:focus-visible, button:focus-visible, .switch input:focus-visible + .track { outline: 2px solid var(--primary); outline-offset: 1px; }
+
+.label { white-space: pre-line; overflow-wrap: anywhere; line-height: 1.35; }
+.label.clamp { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
+.glyph { font-family: "Tabler Icons"; font-style: normal; font-weight: 400; line-height: 1; display: inline-flex; flex: none; }
+.separator { height: 1px; align-self: stretch; }
+
+/* buttons */
+button {
+  font: inherit; font-size: 14px; color: var(--on_surface); background: transparent; border: 1px solid transparent;
+  border-radius: calc(8px * var(--radius-scale, 1)); height: 38px; padding: 0 12px; display: inline-flex; align-items: center; gap: 6px;
+  justify-content: center; cursor: pointer; flex: none; white-space: nowrap;
+}
+button.sm { height: 32px; padding: 0 10px; }
+button.icon { padding: 0; width: 38px; }
+button.icon.sm { width: 32px; }
+button.fills { height: auto; align-self: stretch; padding: 0 4px; width: auto; }
+button.default { background: var(--surface_container_high); }
+button.secondary { background: var(--secondary_container); color: var(--on_secondary_container); }
+button.primary { background: var(--primary); color: var(--on_primary); }
+button.outline { border-color: var(--outline_variant); }
+button.destructive { background: var(--error); color: var(--on_error); }
+button:hover:enabled { background: var(--hover); color: var(--on_hover); border-color: transparent; }
+button:active:enabled { filter: brightness(0.9); }
+button:disabled { opacity: 0.45; cursor: default; }
+/* the keypad fills a large window, up to a point */
+[data-key="pad"] { max-height: 470px; }
+
+/* inputs */
+input[type=text], select {
+  font: inherit; color: var(--on_surface); background: var(--surface); outline: none; user-select: text;
+  border: 1px solid var(--outline_variant); border-radius: calc(8px * var(--radius-scale, 1)); height: 38px; padding: 0 12px; min-width: 0;
+}
+.select { height: 38px; }
+input.sm, .select.sm { height: 32px; }
+input[type=text]:focus, select:focus { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
+input.frameless { background: none; border-color: transparent !important; box-shadow: none !important; padding: 0 14px; }
+input[type=text]::placeholder { color: var(--on_surface_variant); opacity: 0.7; }
+input::selection { background: var(--primary); color: var(--on_primary); }
+.select { position: relative; }
+.select > select { width: 100%; height: 100%; padding-right: 32px; appearance: none; cursor: pointer; text-overflow: ellipsis; }
+.select > .glyph { position: absolute; right: 11px; top: 50%; transform: translateY(-50%); font-size: 16px; pointer-events: none; }
+select option { background: var(--surface_container); color: var(--on_surface); }
+
+/* toggle */
+.switch { position: relative; width: 40px; height: 24px; flex: none; display: inline-block; }
+.switch input { opacity: 0; width: 0; height: 0; position: absolute; }
+.switch .track { position: absolute; inset: 0; border-radius: 12px; background: var(--surface_container_highest);
+  cursor: pointer; transition: background 0.12s; }
+.switch .track::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 9px;
+  background: var(--on_surface_variant); transition: transform 0.12s, background 0.12s; }
+.switch input:checked + .track { background: var(--primary); }
+.switch input:checked + .track::after { transform: translateX(16px); background: var(--on_primary); }
+
+/* scrollbars */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--on_surface) 25%, transparent); border-radius: 4px;
+  border: 2px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-track { background: transparent; }
+
+.tooltip { position: fixed; z-index: 10; pointer-events: none; background: var(--surface_container_highest);
+  color: var(--on_surface); border: 1px solid var(--outline_variant); border-radius: calc(8px * var(--radius-scale, 1)); padding: 6px 9px;
+  font-size: 12px; max-width: 320px; white-space: pre-line; }

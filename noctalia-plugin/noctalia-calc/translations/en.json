@@ -1,0 +1,8 @@
+{
+  "settings": {
+    "show_result": {
+      "label": "Show the last result",
+      "description": "Shows the last result next to the calculator icon"
+    }
+  }
+}

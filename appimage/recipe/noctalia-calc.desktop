@@ -1,0 +1,24 @@
+[Desktop Entry]
+Type=Application
+Name=Noctalia Calc
+GenericName=Calculator
+Comment=Calculator, unit converter and date calculator
+Exec=noctalia-calc
+Icon=noctalia-calc
+Terminal=false
+Categories=Utility;Calculator;
+Keywords=math;units;convert;dates;
+StartupNotify=true
+Actions=scientific;convert;dates;
+
+[Desktop Action scientific]
+Name=Scientific Calculator
+Exec=noctalia-calc scientific
+
+[Desktop Action convert]
+Name=Convert Units
+Exec=noctalia-calc convert
+
+[Desktop Action dates]
+Name=Calculate with Dates
+Exec=noctalia-calc dates

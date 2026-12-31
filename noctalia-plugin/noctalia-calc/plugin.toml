@@ -1,0 +1,33 @@
+id = "0rz0rz0rz/noctalia-calc"
+name = "Noctalia Calc"
+version = "0.1.0"
+plugin_api = 43
+author = "0rz0rz0rz"
+license = "MIT"
+icon = "calculator"
+description = "A simple calculator that expands to scientific maths and also converts units and calculates with dates."
+dependencies = []
+tags = ["bar", "panel", "utility", "productivity"]
+
+[[widget]]
+id = "bar"
+entry = "bar.luau"
+
+  [[widget.setting]]
+  key = "show_result"
+  type = "bool"
+  label_key = "settings.show_result.label"
+  description_key = "settings.show_result.description"
+  default = false
+
+[[panel]]
+id = "main"
+entry = "panel.luau"
+width = 380
+height = "content"
+max_height = 760
+placement = "attached"
+position = "auto"
+open_near_click = true
+keyboard_focus = "exclusive"
+capture_keys = ["up", "down", "ctrl+1", "ctrl+2", "ctrl+3", "ctrl+e"]

@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+/dist/
+/appimage/cache/
+.vscode/
+.DS_Store
+*.log
