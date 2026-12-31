@@ -50,7 +50,11 @@ local function header()
     end, { variant = S.expanded and "primary" or "ghost" }))
     table.insert(buttons, kit.iconButton("history", "history", "History", function() ctx.show("history") end))
   end
-  table.insert(buttons, kit.iconButton("options", "settings", "Options", function() ctx.show("options") end))
+  -- In Noctalia the gear is for the plugin's own settings (placement and the like), which the app does not have.
+  table.insert(buttons, kit.iconButton("options", isApp and "settings" or "adjustments-horizontal", "Options", function() ctx.show("options") end))
+  if not isApp then
+    table.insert(buttons, kit.iconButton("settings", "settings", "Plugin settings", function() noctalia.openSettings() end))
+  end
   return ui.row({ key = "header", gap = 4, align = "center" }, buttons)
 end
 

@@ -66,13 +66,13 @@ lists all functions, such as `integral`, `solve`, `sum`, `gcd` and `median`, wit
 
 ## Settings
 
-Of the bar widget, in Noctalia's settings:
+The gear in the panel opens the plugin's settings: where the panel appears. Of the bar widget, in Noctalia's settings:
 
 | Setting | Type | Default | Description |
 | --- | --- | --- | --- |
 | `show_result` | `bool` | `false` | Shows the last result next to the icon |
 
-The other options are behind the gear in the panel: decimal sign, number of decimals, digit groups, date format, and
+The other options are behind the sliders in the panel: decimal sign, number of decimals, digit groups, date format, and
 whether the history is kept.
 
 ## IPC
@@ -88,7 +88,7 @@ Both reach the panel once it has been opened for the first time since Noctalia s
 
 | Problem | Solution |
 | --- | --- |
-| The decimal sign or the date format is wrong | Open the options with the gear and choose one. *System* follows `LC_NUMERIC` and `LC_TIME`. |
+| The decimal sign or the date format is wrong | Open the options with the sliders in the panel and choose one. *System* follows `LC_NUMERIC` and `LC_TIME`. |
 | An IPC command does nothing | Open the panel once; it listens from then on. |
 
 ## Notes

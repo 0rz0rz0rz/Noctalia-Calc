@@ -144,7 +144,7 @@ with very large whole numbers.
 | Problem | Solution |
 | --- | --- |
 | The plugin does not show up in Noctalia | Run `noctalia msg plugins list`. The folder in step B1 must be the one that contains `noctalia-calc/`, without spaces in its path. |
-| The decimal sign or the date format is wrong | Open **Options** (the gear) and choose one. *System* follows `LC_NUMERIC` and `LC_TIME`. |
+| The decimal sign or the date format is wrong | Open **Options** (the sliders in the plugin, the gear in the app) and choose one. *System* follows `LC_NUMERIC` and `LC_TIME`. |
 | The app does not use Noctalia's colors | See [Colors](noctalia-calc-app/README.md#colors). |
 | The AppImage does not open | Start it in a terminal to see the reason. If it mentions `fuse`, install your distribution's `fuse3` package, or add `--appimage-extract-and-run` after the file name. |
 

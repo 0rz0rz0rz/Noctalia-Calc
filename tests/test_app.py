@@ -106,6 +106,10 @@ class AppTests(unittest.TestCase):
         main.pause(100)
         self.assertEqual(self.win.height(), before)
 
+    def test_the_button_for_the_plugin_settings_is_only_in_noctalia(self):
+        self.assertTrue(self.js("!!document.querySelector('[data-key=options]')"))
+        self.assertFalse(self.js("!!document.querySelector('[data-key=settings]')"))
+
     def test_it_converts_units(self):
         self.press("2", "Digit2", ctrl=True)
         main.wait_for_text(self.win, "Meters", "Feet")
