@@ -3,8 +3,8 @@
 A calculator that looks like a part of the [Noctalia](https://noctalia.dev) shell. It opens as a plain **+ − × ÷**
 calculator, expands to scientific maths when you need it, converts units and calculates with dates.
 
-It runs as a **Noctalia plugin** or as an **AppImage** on any Linux desktop. Both use the same interface and the same
-maths, written in Luau.
+It runs as a **Noctalia plugin**, as an **AppImage** on any Linux desktop or from **source**. All use the same interface and
+the same maths, written in Luau.
 
 <p align="center">
   <img src="docs/screenshots/overview.png" alt="The three modes side by side: calculator, unit conversion and dates" width="820">
@@ -14,7 +14,7 @@ maths, written in Luau.
   <tr>
     <td valign="top"><img src="docs/screenshots/noctalia.png" alt="The calculator opened from Noctalia's bar" width="330"></td>
     <td valign="top"><img src="docs/screenshots/app-scientific.png" alt="The app window with the scientific keys" width="215"></td>
-    <td valign="top"><img src="noctalia-plugin/noctalia-calc/screenshots/calendar.png" alt="Picking a date in the calendar" width="215"></td>
+    <td valign="top"><img src="noctalia-calc/screenshots/calendar.png" alt="Picking a date in the calendar" width="215"></td>
   </tr>
   <tr>
     <td align="center">In Noctalia's bar</td>
@@ -39,7 +39,7 @@ maths, written in Luau.
 | Choose | If you |
 | --- | --- |
 | [**A: Noctalia plugin**](#a-noctalia-plugin) | use the Noctalia shell |
-| [**B: AppImage**](#b-appimage) | want one file to download and open, on any desktop |
+| [**B: AppImage**](#b-appimage) | want one file to download and open, on any desktop. **Not sure? Take this one.** |
 | [**C: Source code**](#c-source-code) | want to run or change the code |
 
 ### A: Noctalia plugin
@@ -49,13 +49,11 @@ You need Noctalia 5.4 or newer and `git`.
 1. Paste these lines into a terminal:
 
    ```sh
-   git clone https://github.com/0rz0rz0rz/Noctalia-Calc.git ~/Noctalia-Calc
-   noctalia msg plugins source add noctalia-calc path ~/Noctalia-Calc/noctalia-plugin
+   noctalia msg plugins source add noctalia-calc git https://github.com/0rz0rz0rz/Noctalia-Calc
    noctalia msg plugins enable 0rz0rz0rz/noctalia-calc
    ```
-
-   Keep the folder: the plugin runs from there. If you choose another one, its path must not contain spaces.
-2. Open Noctalia's **Settings → Bar** and add the **Noctalia Calc** widget. A calculator icon appears in the bar.
+2. Open Noctalia's settings, click your bar (for example **Bar: default**) and add the **Noctalia Calc** widget in the
+   tab **Widget List**. A calculator icon appears in the bar.
 3. Click it.
 
 To open it with a key instead, bind this command in your compositor:
@@ -64,36 +62,55 @@ To open it with a key instead, bind this command in your compositor:
 noctalia msg panel-toggle 0rz0rz0rz/noctalia-calc:main
 ```
 
-Everything else about the plugin is in its [README](noctalia-plugin/noctalia-calc/README.md).
+**To update**, run `noctalia msg plugins update noctalia-calc`. Noctalia also looks for new versions by itself, unless you
+switched that off.
+
+**To remove it**, take the widget off your bar and run:
+
+```sh
+noctalia msg plugins disable 0rz0rz0rz/noctalia-calc
+noctalia msg plugins source remove noctalia-calc
+```
+
+**Installed with `git clone` before?** That keeps working, and you update it as before. To change to the link, run
+`noctalia msg plugins source remove noctalia-calc` and then step 1. Your widget and your history stay.
+
+More about the plugin is in its [README](noctalia-calc/README.md).
 
 ### B: AppImage
 
-1. Open the [latest release](https://github.com/0rz0rz0rz/Noctalia-Calc/releases/latest) and download the file that ends
-   in `.AppImage`, under **Assets**.
-2. Allow the file to run: right click it, open **Properties** and switch on **Executable**.
+1. Open the [latest release](https://github.com/0rz0rz0rz/Noctalia-Calc/releases/latest) and download the file that ends in
+   `.AppImage`, under **Assets**.
+2. Allow the file to run: right click it, open **Properties** and switch on **Executable** (some file managers call it
+   "Allow running as a program").
 3. Double click the file.
 
-In a terminal you can also say what to open:
+Or in a terminal, in the folder with the download:
 
 ```sh
 chmod +x Noctalia-Calc-0.1.1-x86_64.AppImage
-./Noctalia-Calc-0.1.1-x86_64.AppImage convert     # or: calculator, scientific, dates
+./Noctalia-Calc-0.1.1-x86_64.AppImage
 ```
 
-The window follows the height of its content. In a tiling window manager it looks best floating; its app id is
-`noctalia-calc`. More about the app is in its [README](app/README.md).
+Add `calculator`, `scientific`, `convert` or `dates` to say what to open. The window follows the height of its content. In a
+tiling window manager it looks best floating; its app id is `noctalia-calc`. More about the app is in its
+[README](noctalia-calc-app/README.md).
+
+**To update**, download the new file and use it instead of the old one.
 
 ### C: Source code
 
-You need Python 3.11 or newer.
+You need `git` and Python 3.11 or newer.
 
 ```sh
-git clone https://github.com/0rz0rz0rz/Noctalia-Calc.git
-cd Noctalia-Calc
+git clone https://github.com/0rz0rz0rz/Noctalia-Calc.git ~/Noctalia-Calc
+cd ~/Noctalia-Calc
 python3 -m venv .venv
 .venv/bin/pip install PySide6 lupa
-.venv/bin/python app/main.py
+.venv/bin/python noctalia-calc-app/main.py
 ```
+
+**To update**, run `git -C ~/Noctalia-Calc pull`.
 
 ## Keys
 
@@ -126,28 +143,31 @@ with very large whole numbers.
 
 | Problem | Solution |
 | --- | --- |
-| The plugin does not show up in Noctalia | Run `noctalia msg plugins list`. The folder in step A1 must be the one that contains `noctalia-calc/`, without spaces in its path. |
+| The plugin does not show up in Noctalia | Run `noctalia msg plugins list`. The folder in step B1 must be the one that contains `noctalia-calc/`, without spaces in its path. |
 | The decimal sign or the date format is wrong | Open **Options** (the gear) and choose one. *System* follows `LC_NUMERIC` and `LC_TIME`. |
-| The app does not use Noctalia's colors | See [Colors](app/README.md#colors). |
-| The AppImage does not start | Start it in a terminal and read the message. Without FUSE, run it with `--appimage-extract-and-run`. |
+| The app does not use Noctalia's colors | See [Colors](noctalia-calc-app/README.md#colors). |
+| The AppImage does not open | Start it in a terminal to see the reason. If it mentions `fuse`, install your distribution's `fuse3` package, or add `--appimage-extract-and-run` after the file name. |
 
 ## Development
 
-| Folder | Content |
+| Path | Content |
 | --- | --- |
-| [`noctalia-plugin/noctalia-calc/`](noctalia-plugin/noctalia-calc/README.md) | The plugin: the whole interface and all the maths, in Luau |
-| [`app/`](app/README.md) | The window that runs the same Luau files outside Noctalia |
+| [`noctalia-calc/`](noctalia-calc/README.md) | The plugin: the whole interface and all the maths, in Luau |
+| [`noctalia-calc-app/`](noctalia-calc-app/README.md) | The window that runs the same Luau files outside Noctalia |
 | [`appimage/`](appimage/README.md) | The AppImage build |
 | [`tests/`](tests/README.md) | Tests of the maths and of the app |
-| `tools/screenshots.py` | Takes the pictures of the app |
+| `catalog.toml` | What Noctalia reads to install the plugin by its link |
+| `noctalia-plugin/` | A link to the plugin, for installs from before it moved |
+| `tools/` | `screenshots.py` (takes the pictures of the app), `catalog.py` (writes `catalog.toml`) |
 
 ```sh
 python3 tests/run.py                                   # all tests
-noctalia plugins lint noctalia-plugin/noctalia-calc    # the manifest and the scripts
+noctalia plugins lint noctalia-calc    # the manifest and the scripts
 appimage/build-appimage.sh                             # dist/Noctalia-Calc-<version>-x86_64.AppImage
 ```
 
-The version is written once, in `plugin.toml`; the AppImage takes it from there.
+The version is written once, in `noctalia-calc/plugin.toml`; the AppImage takes it from there. Run `tools/catalog.py` after
+changing that file.
 
 ## License
 
@@ -155,5 +175,5 @@ The code is under the [MIT License](LICENSE). The app window is based on
 [Umbriel-Settings](https://github.com/0rz0rz0rz/Umbriel-Settings) (MIT). The icons are
 [Tabler Icons](https://tabler.io/icons) (MIT).
 
-The AppImage also contains software by others under their own licenses, above all **Qt, Qt WebEngine and PySide6 under the
-LGPL 3**. [THIRD-PARTY.md](appimage/licenses/THIRD-PARTY.md) lists every part with its license and source code.
+The AppImage also contains software by others under their own licenses, above all **Qt, Qt WebEngine and PySide6 under the LGPL 3**.
+[THIRD-PARTY.md](appimage/licenses/THIRD-PARTY.md) lists every part with its license and source code.

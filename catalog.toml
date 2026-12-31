@@ -1,0 +1,13 @@
+# Written by tools/catalog.py. Noctalia reads it when this repository is added by its link.
+
+[[plugin]]
+id = "0rz0rz0rz/noctalia-calc"
+name = "Noctalia Calc"
+version = "0.1.1"
+author = "0rz0rz0rz"
+license = "MIT"
+icon = "calculator"
+description = "A simple calculator that expands to scientific maths and also converts units and calculates with dates."
+plugin_api = 43
+dependencies = []
+tags = ["bar", "panel", "utility", "productivity"]

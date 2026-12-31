@@ -14,19 +14,32 @@ A simple calculator for the bar that expands to scientific maths, converts units
 
 ## Plugin
 
-| | |
+| Field | Value |
 | --- | --- |
 | ID | `0rz0rz0rz/noctalia-calc` |
-| Entries | `bar` (bar widget), `main` (panel) |
-| Version | 0.1.1 |
-| Needs | Noctalia 5.4 or newer (plugin API 43), no other programs |
+| Entries | Bar widget: `bar`; panel: `main` |
+| Version | `0.1.1` |
+| Needs Noctalia | `5.4.0` or newer (plugin API 43) |
+
+## Requirements
+
+None: the plugin runs no other programs.
+
+## Setup
+
+1. Install the plugin: [how](https://github.com/0rz0rz0rz/Noctalia-Calc#a-noctalia-plugin). If it is already in
+   Noctalia's list, enable it in the settings under **Plugins**.
+2. Open Noctalia's settings, click your bar (for example **Bar: default**) and add the **Noctalia Calc** widget (`bar`)
+   in the tab **Widget List**. A calculator icon appears in the bar.
 
 ## Usage
 
-Add the **Noctalia Calc** widget to the bar in **Settings → Bar**. A click opens the calculator, a right click copies the
-last result.
+On the icon in the bar:
 
-Or bind a key in your compositor to:
+- **Click** opens or closes the calculator.
+- **Right click** copies the last result.
+
+The panel also opens from a terminal or a keybind:
 
 ```sh
 noctalia msg panel-toggle 0rz0rz0rz/noctalia-calc:main
@@ -53,11 +66,11 @@ lists all functions, such as `integral`, `solve`, `sum`, `gcd` and `median`, wit
 
 ## Settings
 
-Of the bar widget, in **Settings → Bar**:
+Of the bar widget, in Noctalia's settings:
 
-| Setting | Default | What it does |
-| --- | --- | --- |
-| `show_result` | `false` | Shows the last result next to the icon |
+| Setting | Type | Default | Description |
+| --- | --- | --- | --- |
+| `show_result` | `bool` | `false` | Shows the last result next to the icon |
 
 The other options are behind the gear in the panel: decimal sign, number of decimals, digit groups, date format, and
 whether the history is kept.
@@ -71,6 +84,13 @@ whether the history is kept.
 
 Both reach the panel once it has been opened for the first time since Noctalia started.
 
+## Problems
+
+| Problem | Solution |
+| --- | --- |
+| The decimal sign or the date format is wrong | Open the options with the gear and choose one. *System* follows `LC_NUMERIC` and `LC_TIME`. |
+| An IPC command does nothing | Open the panel once; it listens from then on. |
+
 ## Notes
 
 - It works offline and starts no other programs. That is why there are no currencies.
@@ -81,3 +101,4 @@ Both reach the panel once it has been opened for the first time since Noctalia s
 - Working days are Monday to Friday; public holidays are not known.
 - A year counts 365.2425 days and a month a twelfth of that when you convert units of time. The date calculator uses the
   real calendar.
+- The code is under the MIT License, see `LICENSE`.

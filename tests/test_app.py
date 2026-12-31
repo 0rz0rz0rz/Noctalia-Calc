@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "app"))
+sys.path.insert(0, str(ROOT / "noctalia-calc-app"))
 
 os.environ["QT_QPA_PLATFORM"] = "offscreen"  # no window on the desktop, and a clipboard of its own
 os.environ.pop("DISPLAY", None)  # QtWebEngine looks for GLX when it is set

@@ -17,7 +17,7 @@ work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 
 # One version for the plugin, the AppImage and the release tag.
-version="$(sed -n 's/^version = "\(.*\)"$/\1/p' "$root/noctalia-plugin/noctalia-calc/plugin.toml" | head -n 1)"
+version="$(sed -n 's/^version = "\(.*\)"$/\1/p' "$root/noctalia-calc/plugin.toml" | head -n 1)"
 [ -n "$version" ] || { echo "No version in plugin.toml" >&2; exit 1; }
 arch="$(uname -m)"
 
@@ -29,11 +29,11 @@ arch="$(uname -m)"
 mkdir -p "$work/recipe" "$work/extra"
 cp "$here"/recipe/* "$work/recipe/"
 cp "$here/requirements.txt" "$work/recipe/requirements.txt"
-plugin="$root/noctalia-plugin/noctalia-calc"
+plugin="$root/noctalia-calc"
 stage="$work/extra/noctalia-calc"
 mkdir -p "$stage/ui_shared"
-cp "$root"/app/{main.py,app_window.py,instance.py} "$here/recipe/noctalia-calc.png" "$stage/"
-cp -R "$root/app/host" "$stage/host"
+cp "$root"/noctalia-calc-app/{main.py,app_window.py,instance.py} "$here/recipe/noctalia-calc.png" "$stage/"
+cp -R "$root/noctalia-calc-app/host" "$stage/host"
 cp -R "$plugin"/{panel.luau,lib,ui,pages} "$stage/ui_shared/"
 find "$work/extra" -name __pycache__ -type d -prune -exec rm -rf {} +
 
@@ -132,7 +132,7 @@ find "$stdlib/lib-dynload" \( -name 'readline.*' -o -name '_gdbm.*' -o -name '_d
 find "$appdir/usr/lib" -maxdepth 1 \( -name 'libreadline*' -o -name 'libgdbm*' -o -name 'libncurses*' -o -name 'libpanel*' \
     -o -name 'libtinfo*' -o -name 'libnsl*' -o -name 'libcrypt.so*' -o -name 'libXft*' -o -name 'libXrender*' \) -delete
 rm -rf "$appdir/usr/share/tcltk"
-# lupa ships seven Lua engines; app/host/runtime.py uses Lua 5.4.
+# lupa ships seven Lua engines; noctalia-calc-app/host/runtime.py uses Lua 5.4.
 find "$stdlib/site-packages/lupa" -name 'lua*.so' ! -name 'lua54.*' -delete
 
 # Stop if a GPL-only part is back, for example after an update, or if a bundled version has no license texts.

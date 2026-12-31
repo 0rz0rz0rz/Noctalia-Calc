@@ -10,9 +10,9 @@ A window that runs the plugin's Luau interface outside Noctalia. It has no calcu
 
 ```sh
 pip install PySide6 lupa
-python3 app/main.py                 # as you left it
-python3 app/main.py scientific      # or: calculator, convert, dates
-python3 app/main.py --selftest      # checks itself without a window and saves a picture
+python3 noctalia-calc-app/main.py                 # as you left it
+python3 noctalia-calc-app/main.py scientific      # or: calculator, convert, dates
+python3 noctalia-calc-app/main.py --selftest      # checks itself without a window and saves a picture
 ```
 
 Only one window opens. Starting the app again raises it and switches to the mode you asked for.

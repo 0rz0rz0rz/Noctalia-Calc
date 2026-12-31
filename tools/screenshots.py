@@ -20,7 +20,7 @@ PALETTE = {
 
 os.environ["QT_QPA_PLATFORM"] = "offscreen"
 os.environ.pop("DISPLAY", None)
-sys.path.insert(0, str(ROOT / "app"))
+sys.path.insert(0, str(ROOT / "noctalia-calc-app"))
 
 
 def take(folder):

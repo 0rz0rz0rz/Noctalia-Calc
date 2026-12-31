@@ -1,4 +1,4 @@
 # Bundled into the AppImage (wheels only). The verified versions and hashes are in requirements.lock.
-# PySide6 brings QtWebEngine and QtWebChannel; lupa is the Lua 5.4 of app/host/runtime.py.
+# PySide6 brings QtWebEngine and QtWebChannel; lupa is the Lua 5.4 of noctalia-calc-app/host/runtime.py.
 PySide6==6.12.0
 lupa==2.8

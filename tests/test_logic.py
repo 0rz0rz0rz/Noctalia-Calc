@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PLUGIN = ROOT / "noctalia-plugin" / "noctalia-calc"
+PLUGIN = ROOT / "noctalia-calc"
 MODULES = ("lib/numbers.luau", "lib/engine.luau", "lib/units.luau", "lib/dates.luau")
 
 

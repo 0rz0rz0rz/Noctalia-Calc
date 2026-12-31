@@ -1,10 +1,10 @@
 --!nonstrict
--- Noctalia Calc: the one UI of the Noctalia plugin and the standalone app (app/ runs this file too).
+-- Noctalia Calc: the one UI of the Noctalia plugin and the standalone app (noctalia-calc-app/ runs this file too).
 -- Three modes (calculator, units, dates) and pages over them (history, functions, options). It starts as a plain
 -- calculator; the scientific keys only show when expanded. The panel's height follows its content.
 -- Runs on Noctalia's Luau and the app's Lua 5.4: no Luau-only syntax here.
 
-local isApp = type(APP) == "table" and APP.isApp == true  -- a global only the app defines (app/host/runtime.py)
+local isApp = type(APP) == "table" and APP.isApp == true  -- a global only the app defines (noctalia-calc-app/host/runtime.py)
 
 local store = require("./lib/store.luau")
 local kit = require("./ui/kit.luau")

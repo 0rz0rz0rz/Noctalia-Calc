@@ -20,7 +20,7 @@ time, a network connection.
 | `recipe/` | Desktop entry, start script and icon |
 | `icon.svg` | The icon's source: `rsvg-convert -w 256 appimage/icon.svg -o appimage/recipe/noctalia-calc.png` |
 
-The version comes from [`plugin.toml`](../noctalia-plugin/noctalia-calc/plugin.toml).
+The version comes from [`plugin.toml`](../noctalia-calc/plugin.toml).
 
 After changing a version in `requirements.lock` or `pins.sh`, run `python3 tools/collect_licenses.py` and update
 `licenses/THIRD-PARTY.md`. The build leaves out parts of Qt and Python that are only available under the GPL, and stops if
