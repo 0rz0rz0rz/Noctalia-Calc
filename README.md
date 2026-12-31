@@ -96,6 +96,8 @@ Add `calculator`, `scientific`, `convert` or `dates` to say what to open. The wi
 tiling window manager it looks best floating; its app id is `noctalia-calc`. More about the app is in its
 [README](noctalia-calc-app/README.md).
 
+To add it to the menu, [install it](#install).
+
 **To update**, download the new file and use it instead of the old one.
 
 ### C: Source code
@@ -110,7 +112,46 @@ python3 -m venv .venv
 .venv/bin/python noctalia-calc-app/main.py
 ```
 
+To add it to the menu, [install it](#install).
+
 **To update**, run `git -C ~/Noctalia-Calc pull`.
+
+### Install
+
+`tools/install.sh` from the source code adds the app to the menu, for your user only. It needs `git`, but no admin
+password. It works for both B and C.
+
+Get the source code, unless you have it already:
+
+```sh
+git clone https://github.com/0rz0rz0rz/Noctalia-Calc.git ~/Noctalia-Calc
+```
+
+Then run this line for the source code:
+
+```sh
+~/Noctalia-Calc/tools/install.sh
+```
+
+Or this one for the AppImage, with the place where you keep it:
+
+```sh
+~/Noctalia-Calc/tools/install.sh ~/Downloads/Noctalia-Calc-0.1.1-x86_64.AppImage
+```
+
+Keep the folder or the AppImage where it is: the app runs from there. **After an update**, run the same line again; an
+AppImage has a new name each time.
+
+### Uninstall
+
+```sh
+~/Noctalia-Calc/tools/install.sh --remove
+```
+
+This takes the app out of the menu again. Then delete the folder `~/Noctalia-Calc` and the AppImage. Your history and
+options stay in `~/.local/share/noctalia-calc/`; delete that folder too if you don't want to keep them.
+
+The plugin is separate: [remove it in Noctalia](#a-noctalia-plugin).
 
 ## Keys
 
@@ -158,7 +199,7 @@ with very large whole numbers.
 | [`tests/`](tests/README.md) | Tests of the maths and of the app |
 | `catalog.toml` | What Noctalia reads to install the plugin by its link |
 | `noctalia-plugin/` | A link to the plugin, for installs from before it moved |
-| `tools/` | `screenshots.py` (takes the pictures of the app), `catalog.py` (writes `catalog.toml`) |
+| `tools/` | `install.sh`, `screenshots.py` (takes the pictures of the app), `catalog.py` (writes `catalog.toml`) |
 
 ```sh
 python3 tests/run.py                                   # all tests
