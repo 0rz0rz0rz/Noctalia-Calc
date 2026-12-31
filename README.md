@@ -76,8 +76,8 @@ Everything else about the plugin is in its [README](noctalia-plugin/noctalia-cal
 In a terminal you can also say what to open:
 
 ```sh
-chmod +x Noctalia-Calc-0.1.0-x86_64.AppImage
-./Noctalia-Calc-0.1.0-x86_64.AppImage convert     # or: calculator, scientific, dates
+chmod +x Noctalia-Calc-0.1.1-x86_64.AppImage
+./Noctalia-Calc-0.1.1-x86_64.AppImage convert     # or: calculator, scientific, dates
 ```
 
 The window follows the height of its content. In a tiling window manager it looks best floating; its app id is
@@ -151,5 +151,9 @@ The version is written once, in `plugin.toml`; the AppImage takes it from there.
 
 ## License
 
-[MIT](LICENSE). The app window is based on [Umbriel-Settings](https://github.com/0rz0rz0rz/Umbriel-Settings) (MIT). The icons are
+The code is under the [MIT License](LICENSE). The app window is based on
+[Umbriel-Settings](https://github.com/0rz0rz0rz/Umbriel-Settings) (MIT). The icons are
 [Tabler Icons](https://tabler.io/icons) (MIT).
+
+The AppImage also contains software by others under their own licenses, above all **Qt, Qt WebEngine and PySide6 under the
+LGPL 3**. [THIRD-PARTY.md](appimage/licenses/THIRD-PARTY.md) lists every part with its license and source code.

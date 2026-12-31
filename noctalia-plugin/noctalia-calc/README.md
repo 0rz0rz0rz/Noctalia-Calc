@@ -18,7 +18,7 @@ A simple calculator for the bar that expands to scientific maths, converts units
 | --- | --- |
 | ID | `0rz0rz0rz/noctalia-calc` |
 | Entries | `bar` (bar widget), `main` (panel) |
-| Version | 0.1.0 |
+| Version | 0.1.1 |
 | Needs | Noctalia 5.4 or newer (plugin API 43), no other programs |
 
 ## Usage
